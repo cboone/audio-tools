@@ -46,8 +46,10 @@ iinfo
 irfft
 isfinite
 issubdtype
+MPLBACKEND
 rfft
 rfftfreq
+rint
 semilogx
 suptitle
 twinx
@@ -80,6 +82,7 @@ resid
 scrut
 suba
 subb
+TESTDIR
 
 # Other repos referenced in the docs
 fosforo
