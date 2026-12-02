@@ -99,7 +99,7 @@ Use **Bounce Region or Section**, not Bounce In Place. BIP was measured writing 
 
 WAV, 32-bit float, sample rate equal to the project rate, dithering off, normalize off. Offline rather than realtime, since offline is deterministic and realtime can vary between runs. Bypass any monitoring plugin on the output, such as a headphone room simulator, rather than trusting it to exclude itself from an offline render.
 
-A start offset, trailing silence, and a mono probe coming back stereo are all fine. The analysis removes the offset, trims to the overlap, and compares each channel separately, and none of those differences costs a pass.
+A start offset, trailing silence, and a mono probe coming back stereo are all fine. The analysis removes the offset and compares each channel pair over the overlap. An unpaired bounce channel must be silent across the whole file. An unpaired source channel always prevents a pass.
 
 Mono or stereo makes no difference to the verdict, and stereo is marginally the better test: it exercises both sides of the path at once, so a pan-law error or a one-sided polarity flip shows up where a mono bounce would hide it. Logic follows the channel strip's output format, so a strip feeding the stereo bus bounces stereo. Feed a single output instead if you want mono.
 

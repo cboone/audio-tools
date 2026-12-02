@@ -417,26 +417,21 @@ def main():
     # downstream gets measured against a misalignment. Taking the minimum of
     # the two energies keeps the choice off a pair whose other side is silent,
     # since correlating against silence is the failure being avoided.
-    prelim, _, _ = channel_pairs(xa, xb)
+    prelim, extra_a, extra_b = channel_pairs(xa, xb)
     ref_a, ref_b = max(
         ((ca, cb) for _, ca, cb in prelim),
         key=lambda p: min(float(np.dot(p[0], p[0])), float(np.dot(p[1], p[1]))),
     )
     delay = integer_delay(ref_a, ref_b)
+    # Check unpaired bounce channels before alignment trims their samples.
+    unchecked_b = [j for j in extra_b if np.any(xb[:, j])]
     xa, xb = align(xa, xb, delay)
     print(
         f"integer delay    : {delay:+d} samples "
         f"({1000.0 * delay / sr:+.4f} ms)   [+ = bounce late]"
     )
 
-    pairs, extra_a, extra_b = channel_pairs(xa, xb)
-
-    # An unpaired bounce channel is harmless only when it carries digital
-    # silence, which is what an unused output leg looks like. Anything else is
-    # content this test never compared against anything, so it cannot count
-    # toward a pass. An unpaired SOURCE channel is worse: that is audio the
-    # bounce dropped outright.
-    unchecked_b = [j for j in extra_b if np.any(xb[:, j])]
+    pairs, _, _ = channel_pairs(xa, xb)
 
     # --- bit-identity ------------------------------------------------------
     # Tested per channel pair rather than on the whole arrays. Whole-array
