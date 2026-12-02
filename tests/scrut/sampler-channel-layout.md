@@ -50,6 +50,42 @@ VERDICT: bit-identical. The signal path is transparent.
 Every sample that lines up matches. What differs is a channel count of 2 against 3, where the bounce channels with no source counterpart (ch2) carry digital silence.
 ```
 
+## Extra bounce channel with content after the overlap
+
+```scrut
+$ sampler_report stereo extra-content-tail
+integer delay    : +0 samples (+0.0000 ms)   [+ = bounce late]
+VERDICT: not transparent. Every channel that could be paired matches the source exactly, but the channel layout leaves something unaccounted for.
+bounce channels ch2 have no source counterpart and carry content, so they were compared against nothing and cannot count toward a pass.
+```
+
+## Extra bounce channel silent through the tail
+
+```scrut
+$ sampler_report stereo extra-silent-tail
+integer delay    : +0 samples (+0.0000 ms)   [+ = bounce late]
+VERDICT: bit-identical. The signal path is transparent.
+Every sample that lines up matches. What differs is a length difference, the bounce region running past the end of the sample; a channel count of 2 against 3, where the bounce channels with no source counterpart (ch2) carry digital silence.
+```
+
+## Extra bounce channel with content before the aligned start
+
+```scrut
+$ sampler_report stereo extra-content-lead
+integer delay    : +37 samples (+0.7708 ms)   [+ = bounce late]
+VERDICT: not transparent. Every channel that could be paired matches the source exactly, but the channel layout leaves something unaccounted for.
+bounce channels ch2 have no source counterpart and carry content, so they were compared against nothing and cannot count toward a pass.
+```
+
+## Extra bounce channel silent through the lead-in
+
+```scrut
+$ sampler_report stereo extra-silent-lead
+integer delay    : +37 samples (+0.7708 ms)   [+ = bounce late]
+VERDICT: bit-identical. The signal path is transparent.
+Every sample that lines up matches. What differs is a +37-sample start offset, which is playback start position or plugin delay compensation; a length difference, the bounce region running past the end of the sample; a channel count of 2 against 3, where the bounce channels with no source counterpart (ch2) carry digital silence.
+```
+
 ## Dual mono folded down to one channel
 
 ```scrut
@@ -81,6 +117,15 @@ channel counts differ (2 source, 1 bounce), so the single channel was compared a
 
 ```scrut
 $ sampler_report extra-content stereo
+integer delay    : +0 samples (+0.0000 ms)   [+ = bounce late]
+VERDICT: not transparent. Every channel that could be paired matches the source exactly, but the channel layout leaves something unaccounted for.
+the bounce has no counterpart for source channels ch2, so that audio was dropped rather than passed through.
+```
+
+## Extra source channel with content after the overlap
+
+```scrut
+$ sampler_report extra-content-tail stereo
 integer delay    : +0 samples (+0.0000 ms)   [+ = bounce late]
 VERDICT: not transparent. Every channel that could be paired matches the source exactly, but the channel layout leaves something unaccounted for.
 the bounce has no counterpart for source channels ch2, so that audio was dropped rather than passed through.

@@ -67,6 +67,14 @@ def write_fixtures(directory):
     write("folded", stereo.mean(axis=1))
     write("extra-content", np.column_stack((stereo, -mono)))
     write("extra-silent", np.column_stack((stereo, np.zeros_like(mono))))
+    extra_tail = np.pad(stereo, ((0, 149), (0, 1)))
+    write("extra-silent-tail", extra_tail)
+    extra_tail[6020, 2] = 0.5
+    write("extra-content-tail", extra_tail)
+    extra_lead = np.pad(stereo, ((OFFSET, 0), (0, 1)))
+    write("extra-silent-lead", extra_lead)
+    extra_lead[20, 2] = 0.5
+    write("extra-content-lead", extra_lead)
 
 
 def main():
