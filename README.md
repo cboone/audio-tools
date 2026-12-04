@@ -1,38 +1,36 @@
 # audio-tools
 
-Command-line tools for measuring what a digital audio signal path does to a signal.
+Command-line tools for audio engineers, musicians and audio software developers who measure digital audio signal paths.
 
-Each tool is self-contained and lives in its own directory under `tools/`, with its own README covering the problem it solves, how to run it, and what its output means.
+## Getting started
 
-## Tools
+Install [`uv`](https://docs.astral.sh/uv/). The scripts require Python 3.10 or later, which `uv` can install automatically. On first run, `uv` also installs each script's dependencies into its own environment.
 
-| Tool                                            | Question it answers                                                                                           |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`sampler-nulltest`](./tools/sampler-nulltest/) | Does a sampler pass a sample through unaltered, and if not, exactly what did it change?                       |
-| [`test-signals`](./tools/test-signals/)         | Does a meter, scope or plugin display read a signal correctly, when the signal's true value is already known? |
+Before testing a sampler, run the [bounce-chain control](./tools/sampler-nulltest/#step-0-prove-the-bounce-chain-before-measuring-the-sampler) to check whether bouncing itself changes the signal.
 
-## Installation
-
-There is nothing to install beyond [`uv`](https://docs.astral.sh/uv/).
-
-Every tool is a standalone script carrying [PEP 723](https://peps.python.org/pep-0723/) inline dependency metadata, so `uv` builds the environment on first run:
+Run the examples from the repository root. Replace `source.wav` and `bounced.wav` with your source and bounce paths.
 
 ```bash
 # Compare a bounce against the source that produced it.
 uv run tools/sampler-nulltest/nulltest.py source.wav bounced.wav
 
-# Render the test signals. Pass --outdir: it defaults to the current directory,
-# and a default run writes 18 files of roughly 7.7 MB each.
+# Render 18 test signals of roughly 7.7 MB each. Keep --outdir to put them
+# outside the checkout. Without it, the script writes to the current directory.
 uv run tools/test-signals/maketones.py --outdir ~/Music/tones
 ```
 
-The scripts are executable and use a `uv run --script` shebang, so running them directly works too:
+The `uv run --script` shebang lets you run the scripts directly.
 
 ```bash
 ./tools/sampler-nulltest/nulltest.py source.wav bounced.wav
 ```
 
-System `python3` will not work: the dependencies are resolved per-script by `uv`, not installed globally.
+## Tools
+
+| Tool                                            | Question it answers                                                  |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| [`sampler-nulltest`](./tools/sampler-nulltest/) | What changed between the source and the bounce?                      |
+| [`test-signals`](./tools/test-signals/)         | Does a meter, scope or plugin display read a known signal correctly? |
 
 ## Development
 
