@@ -149,6 +149,9 @@ activemq-data/
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.sample
 .envrc
 .venv
 env/
@@ -225,3 +228,13 @@ tools/test-signals/*.wav
 #   The repo is not a JavaScript project. package.json exists only to pin the
 #   Markdown, formatting and spelling linters so local runs and CI agree.
 node_modules/
+
+# Local settings and credentials
+.DS_Store
+.claude/settings.local.json
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+token.json
