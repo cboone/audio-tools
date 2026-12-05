@@ -11,4 +11,7 @@ useDefault = true
 # The probe WAVs are committed build artifacts, reproducible from maketest.py.
 # They are 32-bit float audio, so high-entropy byte runs are expected and mean
 # nothing; excluding them avoids false positives on that entropy.
+#
+# On pull requests, Gitleaks reads this allowlist from the base revision.
+# Changes apply once they reach the base branch.
 paths = ['''tools/sampler-nulltest/probe/.*\.wav''']
